@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffb6c1, #ff6f91);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.page {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  transition: opacity 0.8s ease;
+}
+
+.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+h1 {
+  font-size: 3rem;
+  color: #b3003b;
+  margin-bottom: 20px;
+}
+
+p {
+  font-size: 1.2rem;
+  color: #7a0026;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 15px 35px;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  cursor: pointer;
+  margin: 10px;
+  transition: transform 0.3s, background 0.3s;
+}
+
+button:hover {
+  transform: scale(1.1);
+  background: #e63956;
+}
+
+.flowers {
+  font-size: 3rem;
+  margin: 20px 0;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+.heart {
+  position: absolute;
+  animation: rise linear infinite;
+}
+
+@keyframes rise {
+  0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  animation: fall 3s linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(-10vh); }
+  100% { transform: translateY(110vh); }
+}
+
+#countdown {
+  font-size: 1.5rem;
+  margin-top: 15px;
+  color: #a3002f;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIC (click anywhere to unmute) -->
+<audio id="music" loop>
+  <source src="https://www.bensound.com/bensound-music/bensound-love.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page" id="page1">
+  <h1>Hey gorgeous… I have a question for you 💕</h1>
+  <p id="countdown"></p>
+  <button onclick="goToPage(2)">Next 💌</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page hidden" id="page2">
+  <h1>Before that… 🌷</h1>
+  <div class="flowers">🌸🌸🌸</div>
+  <p>Just a small reminder of how much you mean to me</p>
+  <button onclick="goToPage(3)">Okay 💖</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page hidden" id="page3">
+  <h1>Will you be my Valentine? ❤️</h1>
+  <div>
+    <button onclick="yesClicked()">Yes 💕</button>
+    <button id="noBtn" onmouseover="moveNo()">No 🙃</button>
+  </div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page hidden" id="page4">
+  <h1>You made me the happiest I have ever been 💖</h1>
+  <p>Thank you for being my Valentine.</p>
+  <p>You mean whole world to me, I wish we can spend it together, but we still can and I am thankful for it, I love you my love ❤️</p>
+</div>
+
+<script>
+document.body.addEventListener("click", () => {
+  document.getElementById("music").play();
+}, { once: true });
+
+function goToPage(n) {
+  document.querySelectorAll('.page').forEach(p => p.classList.add('hidden'));
+  document.getElementById('page' + n).classList.remove('hidden');
+}
+
+// Hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 15 + "px";
+  heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+// NO button runs
+function moveNo() {
+  const btn = document.getElementById("noBtn");
+  btn.style.position = "absolute";
+  btn.style.left = Math.random() * 80 + "vw";
+  btn.style.top = Math.random() * 80 + "vh";
+}
+
+// YES
+function yesClicked() {
+  goToPage(4);
+  for (let i = 0; i < 120; i++) {
+    const c = document.createElement("div");
+    c.classList.add("confetti");
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.background = ["#ff4d6d", "#ffb6c1", "#ffffff"][Math.floor(Math.random()*3)];
+    c.style.animationDuration = Math.random() * 2 + 2 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 3000);
+  }
+}
+
+// COUNTDOWN
+const valentine = new Date("Feb 14, 2026 00:00:00").getTime();
+setInterval(() => {
+  const now = new Date().getTime();
+  const d = valentine - now;
+  const days = Math.floor(d / (1000 * 60 * 60 * 24));
+  document.getElementById("countdown").innerHTML =
+    days > 0 ? `Valentine’s Day in ${days} days 💘` : "It's Valentine’s Day ❤️";
+}, 1000);
+</script>
+
+</body>
+</html>
